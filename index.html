@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube 嵌入測試器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape shape-a" aria-hidden="true"></div>
+  <div class="bg-shape shape-b" aria-hidden="true"></div>
+
+  <main class="container">
+    <section class="card intro">
+      <p class="eyebrow">Static Tool</p>
+      <h1>YouTube 嵌入測試器</h1>
+      <p class="subtitle">貼上影片連結，檢查該影片是否允許嵌入到網站。</p>
+
+      <form id="tester-form" class="tester-form" novalidate>
+        <label for="youtube-url">YouTube 連結</label>
+        <div class="input-row">
+          <input
+            id="youtube-url"
+            type="url"
+            placeholder="例如：https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+            required
+          >
+          <button type="submit">開始測試</button>
+        </div>
+      </form>
+
+      <div id="status" class="status neutral" role="status" aria-live="polite">
+        尚未測試任何影片。
+      </div>
+
+      <dl class="meta">
+        <div>
+          <dt>影片 ID</dt>
+          <dd id="video-id">-</dd>
+        </div>
+        <div>
+          <dt>測試結果</dt>
+          <dd id="test-result">-</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card preview">
+      <h2>嵌入預覽</h2>
+      <div id="player-shell" class="player-shell" aria-label="YouTube player preview">
+        <div class="placeholder">測試後會在這裡顯示播放器</div>
+      </div>
+      <p class="hint">若影片擁有者停用嵌入，YouTube 通常會回傳錯誤碼 101 或 150。</p>
+    </section>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
